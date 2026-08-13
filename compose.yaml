@@ -1,0 +1,22 @@
+# ローカル開発用の PostgreSQL
+# Go はコンテナに入れず、ホストで `go run` する（getting-started.md §2.4 参照）
+services:
+  db:
+    image: postgres:16
+    container_name: pasv-db
+    environment:
+      POSTGRES_USER: pasv
+      POSTGRES_PASSWORD: pasv
+      POSTGRES_DB: pasv
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pasv"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

@@ -1,0 +1,35 @@
+# =============================================================================
+# 【最重要】機密情報
+# public リポジトリのため、以下は絶対にコミットしない。
+# 一度履歴に入ると削除しても認証情報の再発行が必要になる。
+# =============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*-credentials.json
+service-account*.json
+.gcloud/
+
+# 個人の資産データ（実データを含むエクスポート・スクリーンショット）
+/data/
+*.dump
+*.sql.gz
+!api/migrations/*.sql
+
+# Go
+/api/bin/
+/api/tmp/
+/api/server
+
+# Node
+/web/node_modules/
+/web/.next/
+/web/out/
+
+# エディタ / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
